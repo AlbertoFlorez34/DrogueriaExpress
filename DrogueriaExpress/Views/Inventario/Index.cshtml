@@ -1,0 +1,26 @@
+﻿@model IEnumerable<DrogueriaExpress.Models.Producto>
+
+<div class="container">
+    <h2 class="mt-4">💊 Inventario de Droguería</h2>
+    <a asp-action="Crear" class="btn btn-primary mb-3">Agregar Medicamento</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nombre</td>
+                    <td>@item.Precio.ToString("C")</td>
+                    <td>@item.Stock unidades</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
