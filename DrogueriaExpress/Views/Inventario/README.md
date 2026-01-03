@@ -14,7 +14,7 @@
 
 
 
-minisofware de inventario
+software de inventario
 
 
 1. #### crear el proyecto app mvc
