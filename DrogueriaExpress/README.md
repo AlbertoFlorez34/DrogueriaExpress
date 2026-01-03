@@ -6,7 +6,7 @@ EntityFrameworkCore
 Microsoft.EntityFrameworkCore.SqlServer
 Microsoft.EntityFrameworkCore.tools
 
-3. ### crear archivo Producto.cs en carpeta Models
+3. ### crear archivo Producto.cs en carpeta Models ###########
 El Modelo (Models/Producto.cs)
 Aquí definimos qué datos tiene un medicamento:
 
@@ -23,9 +23,9 @@ public class Producto
 }
 
 4. ##### el contexto
-1. crear carpeta Data
-1. crear archivo DrogueriaContext.cs en carpeta Data
-1. agregar el siguiente codigo
+ crear carpeta Data
+ crear archivo DrogueriaContext.cs en carpeta Data
+ agregar el siguiente codigo
 
 
 El Contexto (Data/DrogueriaContext.cs)
@@ -45,9 +45,9 @@ public class DrogueriaContext : DbContext
 }
 
 5. ##### crear el controlador
-1. crear carpeta Controllers
-1. crear archivo InventarioController.cs en carpeta Controllers
-1. agregar el siguiente codigo
+crear carpeta Controllers
+crear archivo InventarioController.cs en carpeta Controllers
+agregar el siguiente codigo
 
 
 El Controlador (Controllers/InventarioController.cs)
@@ -126,10 +126,10 @@ HTML
 </div>
 
 
-7. ##### cadena de conexion 
-1. abrir appsettings.json
-1. agregar la cadena de conexion
-1. quedaria asi:
+7. ################################# cadena de conexion ###############
+ abrir appsettings.json
+agregar la cadena de conexion
+quedaria asi:
 
 {
   "ConnectionStrings": {
@@ -145,12 +145,12 @@ HTML
 }
 
 
-8. ### program.cs
-1. abrir Program.cs
-1. reemplazar el contenido con el siguiente codigo
-1. Configurar Servicios
-1.configurar el pipeline (middleware)
- 1. Definir que la página de inicio es nuestro Inventario
+8. ### program.cs ##############################
+  abrir Program.cs
+  reemplazar el contenido con el siguiente codigo
+  Configurar Servicios
+  configurar el pipeline (middleware)
+  Definir que la página de inicio es nuestro Inventario
 
 
 using Microsoft.EntityFrameworkCore;
@@ -185,7 +185,7 @@ app.MapControllerRoute(
 app.Run();
 
 
-9. ### Crea la base de datos
+9. ### Crea la base de datos ########################
 
 Crea la base de datos: Abre la Consola de Administrador de Paquetes y corre:
 
@@ -194,7 +194,7 @@ Add-Migration InicialDrogueria
 Update-Database
 
 
-10. ### Crea la Vista "Crear"
+10. ### Crea la Vista "Crear" #######################
 Crea la Vista "Crear": Falta el archivo donde escribes el nombre del remedio. Crea un archivo en Views/Inventario/Crear.cshtml y pega esto:
 
 HTML
@@ -221,4 +221,4 @@ HTML
     </form>
 </div>
 
-11. ###  start debugging f5
+11. ###  start debugging f5 #########
