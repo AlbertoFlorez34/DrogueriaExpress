@@ -1,30 +1,12 @@
 ﻿
-
-###### proyecto: DrogueriaExpress MVC .NET 8 con Entity Framework Core y SQL Server
-
-## 🚀 Funcionalidades
-* **Gestión de Inventario:** Visualización de productos en tiempo real.
-* **Registro de Medicamentos:** Formulario para ingresar nombre, precio y stock.
-* **Base de Datos:** Persistencia real con SQL Server y Entity Framework Core.
-
-## 🛠️ Tecnologías
-* .NET 8 (MVC)
-* Entity Framework Core
-* SQL Server
-
-
-
-software de inventario
-
-
-1. #### crear el proyecto app mvc
-
-2. instalar EntityFrameworkCore
+### sowftware para gestionar el inventario de una droguería usando ASP.NET Core MVC y Entity Framework Core.
+1. crear proyecto app web mvc
+ 2. ### instalar EntityFrameworkCore
 EntityFrameworkCore
 Microsoft.EntityFrameworkCore.SqlServer
 Microsoft.EntityFrameworkCore.tools
 
-3. ###### crear archivo Producto.cs en carpeta Models
+3. ### crear archivo Producto.cs en carpeta Models
 El Modelo (Models/Producto.cs)
 Aquí definimos qué datos tiene un medicamento:
 
@@ -40,7 +22,10 @@ public class Producto
     public int Stock { get; set; }
 }
 
-4. #### crear el contexto
+4. ##### el contexto
+1. crear carpeta Data
+1. crear archivo DrogueriaContext.cs en carpeta Data
+1. agregar el siguiente codigo
 
 
 El Contexto (Data/DrogueriaContext.cs)
@@ -60,6 +45,11 @@ public class DrogueriaContext : DbContext
 }
 
 5. ##### crear el controlador
+1. crear carpeta Controllers
+1. crear archivo InventarioController.cs en carpeta Controllers
+1. agregar el siguiente codigo
+
+
 El Controlador (Controllers/InventarioController.cs)
 Este es el cerebro que conecta la base de datos con la pantalla:
 
@@ -99,7 +89,7 @@ public class InventarioController : Controller
 }
 
 
-6. ####### crear la vista 
+6. ###  crear la vista 
 
 
 crear carpeta Inventario dentro de Views, crear archivo Index.cshtml en la carpeta Inventario
@@ -136,9 +126,10 @@ HTML
 </div>
 
 
-7. ######  cadena de conexion 
-
-//// Configura la cadena de conexión en appsettings.json:
+7. ##### cadena de conexion 
+1. abrir appsettings.json
+1. agregar la cadena de conexion
+1. quedaria asi:
 
 {
   "ConnectionStrings": {
@@ -154,10 +145,12 @@ HTML
 }
 
 
-8. ##### program.cs
+8. ### program.cs
+1. abrir Program.cs
+1. reemplazar el contenido con el siguiente codigo
 1. Configurar Servicios
-1. Configurar el Pipeline (Middleware)
-1. Definir que la página de inicio es nuestro Inventario  
+1.configurar el pipeline (middleware)
+ 1. Definir que la página de inicio es nuestro Inventario
 
 
 using Microsoft.EntityFrameworkCore;
@@ -192,7 +185,7 @@ app.MapControllerRoute(
 app.Run();
 
 
-9. ###### Crea la base de datos
+9. ### Crea la base de datos
 
 Crea la base de datos: Abre la Consola de Administrador de Paquetes y corre:
 
@@ -201,7 +194,7 @@ Add-Migration InicialDrogueria
 Update-Database
 
 
-10.Crea la Vista "Crear"
+10. ### Crea la Vista "Crear"
 Crea la Vista "Crear": Falta el archivo donde escribes el nombre del remedio. Crea un archivo en Views/Inventario/Crear.cshtml y pega esto:
 
 HTML
@@ -228,4 +221,4 @@ HTML
     </form>
 </div>
 
-11.  ###### start debugging   f5
+11. ###  start debugging f5
